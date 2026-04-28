@@ -15,17 +15,15 @@ public class TicTacToe {
 
     static void computerMove() {
         Random random = new Random();
-        boolean moved = false;
-
-        while (!moved) {
+        while (true) {
             int slot = random.nextInt(9) + 1;
             int row = (slot - 1) / 3;
             int col = (slot - 1) % 3;
 
             if (isValidMove(row, col)) {
                 placeMove(row, col, computerSymbol);
-                System.out.println("Computer placed " + computerSymbol + " in slot " + slot);
-                moved = true;
+                System.out.println("Computer chose slot: " + slot);
+                break;
             }
         }
     }
